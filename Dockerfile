@@ -1,4 +1,4 @@
-FROM ubuntu:24.04 AS root
+FROM ubuntu:26.04 AS root
 
 # Check required libraries and environments in .\therion\.github\workflows\cmake.yml
 ARG CC=gcc
@@ -19,12 +19,12 @@ RUN \
         texlive-lang-czechslovak \
         texlive-lang-cyrillic \
         libproj25 \
-        libfmt9 \
+        libmagick++-7.q16-5 \
+        libfmt10 \
         libshp4 \
         ghostscript \
         imagemagick \
         survex && \
-    sed -i '/pattern="PDF"/d' /etc/ImageMagick-6/policy.xml && \
     rm -rf /var/lib/apt/lists/*
 
 FROM root AS compiling
@@ -39,8 +39,10 @@ RUN \
         $CC \
         $PKGS \
         libproj-dev \
+        libmagick++-dev \
         libshp-dev \
         ninja-build \
+        tcl \
         clang-tidy \
         gettext \
         libfmt-dev \
@@ -56,6 +58,10 @@ RUN \
         -DCMAKE_BUILD_TYPE=$TYPE \
         -DCMAKE_COMPILE_WARNING_AS_ERROR=ON \
         -DUSE_BUNDLED_SHAPELIB=OFF \
+        -DBUILD_THERION=ON \
+        -DBUILD_LOCH=OFF \
+        -DBUILD_THBOOK=OFF \
+        -DBUILD_XTHERION=OFF \
         -DCMAKE_CXX_FLAGS="-Wno-array-bounds -Wno-stringop-overflow" \
         ..
 
@@ -69,5 +75,5 @@ RUN \
 FROM root
 COPY --from=compiling /usr/local/bin/therion /usr/local/bin/
 COPY --from=compiling /usr/local/etc/therion.ini /usr/local/etc/therion.ini
-    
+
 ENTRYPOINT ["/usr/local/bin/therion"]
