@@ -4,7 +4,8 @@
 
 The root `Dockerfile` is intended to build Therion in Release mode on the
 newest Ubuntu version covered by `therion/.github/workflows/cmake.yml`. It
-currently matches that workflow's Ubuntu 24.04 GCC/Release entry. It does not
+follows that workflow's Ubuntu 26.04 GCC/Release entry, except that only
+Therion is built: Loch, thbook, and XTherion are disabled. It does not
 represent the other Ubuntu matrix entries, or the macOS and Windows jobs.
 
 The default build arguments select:
@@ -13,8 +14,9 @@ The default build arguments select:
 - `TYPE=Release`
 - `PKGS="catch2 libwxgtk3.2-dev libvtk9-dev"`
 
-The `compiling` stage installs those matrix packages and the common Linux
-workflow dependencies. It configures CMake with Ninja, warnings as errors,
+The `compiling` stage installs those matrix packages, the common Linux
+workflow dependencies, and Tcl for Therion's generated build data. It
+configures CMake with Ninja, warnings as errors,
 system Shapelib, and the GCC Release warning suppressions
 `-Wno-array-bounds -Wno-stringop-overflow`. Keep the CMake flags quoted as a
 single argument when changing them.
