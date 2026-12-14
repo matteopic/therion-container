@@ -3,6 +3,12 @@
 All notable changes to docker container and github action will be documented in this file.  
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [6.4.0] - 2026-12-14
+
+### Changed
+- Upgrade Therion to 6.4.0
+- Added /usr/local/etc/therion.ini file
+
 ## [6.3.4] - 2025-04-09
 
 ### Changed
