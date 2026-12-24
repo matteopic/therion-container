@@ -10,7 +10,7 @@ Init submodules
 ---------------
 After you have cloned this repository you need to launch following commands
 
-  git submodule --init
+  git submodule init
   git submodule update
 
 Run with Docker
@@ -19,7 +19,7 @@ Run with Docker
 The container build is available on [Docker Hub](https://hub.docker.com/repository/docker/matteopic/therion).
 To use it, just mount your project dir in any container path (the example below uses `/opt`) and pass the `.thconfig` file as usual.
 
-	docker run --rm -it -v "C:\mytherionproject:/opt" --workdir /opt matteopic/therion:6.3.4 project.thconfig
+	docker run --rm -it -v "C:\mytherionproject:/opt" --workdir /opt matteopic/therion:6.4.1 project.thconfig
 
 GitHub Action
 -------------
@@ -37,7 +37,7 @@ jobs:
 
     steps:
       - name: Build with therion
-        uses: matteopic/therion-container@6.3.4
+        uses: matteopic/therion-container@6.4.1
         with:
           thconfig: 'myproject.thconfig'
 ```
