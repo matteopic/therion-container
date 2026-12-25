@@ -24,7 +24,7 @@ jobs:
 
       # QEMU support for amd64 runner building the arm64 image
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       # setup Docker buld action
       - name: Set up Docker Buildx
@@ -50,6 +50,13 @@ jobs:
             matteopic/therion:${{ env.RELEASE_VERSION }}
           # build on feature branches, push only on main branch
           push: true
+
+      - name: Docker Hub Description
+        uses: peter-evans/dockerhub-description@v5
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: peterevans/dockerhub-description
 
       - name: Image digest
         run: echo ${{ steps.docker_build.outputs.digest }}

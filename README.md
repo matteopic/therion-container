@@ -21,6 +21,26 @@ To use it, just mount your project dir in any container path (the example below 
 
 	docker run --rm -it -v "C:\mytherionproject:/opt" --workdir /opt matteopic/therion:6.4.2 project.thconfig
 
+
+Docker composer
+---------------
+
+Docker composer users can use following `composer.yml`
+
+```yaml
+services:
+  therion:
+    image: matteopic/therion:6.4.2
+    command: /data/my-project.thconfig
+    volumes:
+      - /path/to/my-therion-project:/data
+```
+
+then run 
+
+    docker compose run --rm therion
+
+
 GitHub Action
 -------------
 
