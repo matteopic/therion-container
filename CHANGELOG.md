@@ -3,6 +3,14 @@
 All notable changes to docker container and github action will be documented in this file.  
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [6.4.2] - 2026-12-25
+
+### Added
+- ARM64 build
+
+### Changed
+- Upgrade Therion to 6.4.2
+
 ## [6.4.1] - 2026-12-14
 
 ### Changed
